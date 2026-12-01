@@ -56,12 +56,19 @@ A URL da API fica em `frontend/src/api.js` (`http://localhost:3001`).
 > `npm create vite@latest frontend -- --template react`, uma das alternativas indicadas na própria
 > documentação do React. A estrutura do código (componentes em `src/`, `npm run build`) é a mesma.
 
-### Publicação no StackBlitz
+### Publicação na nuvem (Render)
 
-Abra https://stackblitz.com/github/dev-guirocha/gran-projeto-integrador-estoque. O `.stackblitzrc`
-e o `package.json` da raiz fazem o StackBlitz instalar as dependências da pasta `backend/`, criar
-os dados de exemplo (`npm run seed`, só quando o banco está vazio) e subir a API na porta 3001.
-As 3 chamadas de teste entregues estão em `chamadas-insomnia.txt`.
+A API publicada roda no Render, configurado pelo `render.yaml` da raiz: instala as dependências
+da pasta `backend/`, cria os dados de exemplo (`npm run seed`, só quando o banco está vazio) e sobe
+o servidor na porta que o Render define. As 3 chamadas de teste entregues estão em
+`chamadas-insomnia.txt`. No plano gratuito a API "dorme" sem uso: a primeira chamada pode levar
+até um minuto, e o banco volta aos dados de exemplo quando o serviço reinicia.
+
+O projeto também abre no StackBlitz
+(https://stackblitz.com/github/dev-guirocha/gran-projeto-integrador-estoque), pelo `.stackblitzrc`
+e pelo `package.json` da raiz. Lá a API só responde dentro do navegador que está com o projeto
+aberto; clientes externos, como o Insomnia, não alcançam a URL de preview. Por isso a entrega usa
+o Render.
 
 O banco usa o [sql.js](https://github.com/sql-js/sql.js), que é o próprio SQLite compilado para
 WebAssembly. O StackBlitz roda o Node dentro do navegador (WebContainers) e não carrega drivers

@@ -1,0 +1,11 @@
+# Publicação da API no Render (Blueprint). Sobe a pasta backend/ como web service gratuito.
+# O Render define a variável PORT; o server.js já usa process.env.PORT.
+services:
+  - type: web
+    name: estoque-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm run seed && npm start
+    healthCheckPath: /
