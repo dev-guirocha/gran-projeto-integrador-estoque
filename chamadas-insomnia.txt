@@ -1,7 +1,7 @@
 FACULDADE GRAN - Projeto Disciplina Projeto Integrador
 API de Controle de Estoque - chamadas para teste no Insomnia
 
-URL base da API publicada: [URL DO RENDER]
+URL base da API publicada: https://estoque-api-q8or.onrender.com
 Código-fonte: https://github.com/dev-guirocha/gran-projeto-integrador-estoque
 A API não exige autenticação. Todas as respostas são JSON.
 Servidor gratuito: se a API estiver parada, a primeira chamada pode levar até 1 minuto.
@@ -11,14 +11,14 @@ O banco já sobe com 2 fornecedores, 2 produtos e 1 associação de exemplo.
 CHAMADA 1 - Listar produtos
 ----------------------------------------------------------------
 Método: GET
-URL:    [URL DO RENDER]/produtos
+URL:    https://estoque-api-q8or.onrender.com/produtos
 Resposta esperada: 200 com a lista de produtos cadastrados.
 
 ----------------------------------------------------------------
 CHAMADA 2 - Cadastrar fornecedor
 ----------------------------------------------------------------
 Método: POST
-URL:    [URL DO RENDER]/fornecedores
+URL:    https://estoque-api-q8or.onrender.com/fornecedores
 Header: Content-Type: application/json
 Body (JSON):
 {
@@ -37,7 +37,7 @@ Ao repetir a mesma chamada: 409 {"erro": "Fornecedor com esse CNPJ já está cad
 CHAMADA 3 - Fornecedores associados a um produto
 ----------------------------------------------------------------
 Método: GET
-URL:    [URL DO RENDER]/produtos/1/fornecedores
+URL:    https://estoque-api-q8or.onrender.com/produtos/1/fornecedores
 Resposta esperada: 200 com a lista de fornecedores associados ao produto 1.
 
 Demais rotas (CRUD completo e associação) estão no README do repositório e
