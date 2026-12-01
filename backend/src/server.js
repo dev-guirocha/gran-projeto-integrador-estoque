@@ -2,7 +2,7 @@
 const express = require('express');
 const cors = require('cors');
 
-require('./db/database'); // cria o banco e as tabelas na primeira execução
+const db = require('./db/database'); // cria o banco e as tabelas na primeira execução
 
 const app = express();
 app.use(cors());
@@ -23,4 +23,9 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => console.log(`API rodando em http://localhost:${PORT}/`));
+db.pronto
+  .then(() => app.listen(PORT, () => console.log(`API rodando em http://localhost:${PORT}/`)))
+  .catch((err) => {
+    console.error('Falha ao abrir o banco:', err);
+    process.exit(1);
+  });

@@ -1,0 +1,8 @@
+{
+  "name": "gran-projeto-integrador-estoque",
+  "private": true,
+  "description": "Atalho para o StackBlitz: instala, cria os dados de exemplo e sobe a API da pasta backend/",
+  "scripts": {
+    "start": "npm --prefix backend install && npm --prefix backend run seed && npm --prefix backend start"
+  }
+}

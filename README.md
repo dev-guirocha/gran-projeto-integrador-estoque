@@ -56,12 +56,17 @@ A URL da API fica em `frontend/src/api.js` (`http://localhost:3001`).
 > `npm create vite@latest frontend -- --template react`, uma das alternativas indicadas na própria
 > documentação do React. A estrutura do código (componentes em `src/`, `npm run build`) é a mesma.
 
-### Publicação no Replit
+### Publicação no StackBlitz
 
-O arquivo `.replit` na raiz configura o Replit para rodar a API da pasta `backend/`: instala as
-dependências, cria dados de exemplo (`npm run seed`, só quando o banco está vazio) e sobe o
-servidor na porta 3001, exposta na porta 80. As 3 chamadas de teste entregues estão em
-`chamadas-insomnia.txt`.
+Abra https://stackblitz.com/github/dev-guirocha/gran-projeto-integrador-estoque. O `.stackblitzrc`
+e o `package.json` da raiz fazem o StackBlitz instalar as dependências da pasta `backend/`, criar
+os dados de exemplo (`npm run seed`, só quando o banco está vazio) e subir a API na porta 3001.
+As 3 chamadas de teste entregues estão em `chamadas-insomnia.txt`.
+
+O banco usa o [sql.js](https://github.com/sql-js/sql.js), que é o próprio SQLite compilado para
+WebAssembly. O StackBlitz roda o Node dentro do navegador (WebContainers) e não carrega drivers
+nativos em C++ como o `better-sqlite3`; com o sql.js, o mesmo código roda localmente e lá. O banco
+continua sendo o arquivo `backend/estoque.sqlite`, gravado a cada alteração.
 
 ## Rotas da API
 
