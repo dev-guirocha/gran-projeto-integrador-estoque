@@ -1,0 +1,43 @@
+FACULDADE GRAN - Projeto Disciplina Projeto Integrador
+API de Controle de Estoque - chamadas para teste no Insomnia
+
+URL base da API publicada: [URL DO REPLIT]
+Código-fonte: https://github.com/dev-guirocha/gran-projeto-integrador-estoque
+A API não exige autenticação. Todas as respostas são JSON.
+O banco já sobe com 2 fornecedores, 2 produtos e 1 associação de exemplo.
+
+----------------------------------------------------------------
+CHAMADA 1 - Listar produtos
+----------------------------------------------------------------
+Método: GET
+URL:    [URL DO REPLIT]/produtos
+Resposta esperada: 200 com a lista de produtos cadastrados.
+
+----------------------------------------------------------------
+CHAMADA 2 - Cadastrar fornecedor
+----------------------------------------------------------------
+Método: POST
+URL:    [URL DO REPLIT]/fornecedores
+Header: Content-Type: application/json
+Body (JSON):
+{
+  "nome_empresa": "Gama Comércio",
+  "cnpj": "11.222.333/0001-44",
+  "endereco": "Rua Nova, 10 - Centro",
+  "telefone": "(79) 3222-1111",
+  "email": "contato@gama.com",
+  "contato_principal": "Carla"
+}
+Resposta esperada: 201 {"mensagem": "Fornecedor cadastrado com sucesso!", ...}
+Ao repetir a mesma chamada: 409 {"erro": "Fornecedor com esse CNPJ já está cadastrado!"}
+(para cadastrar outro, troque o CNPJ, por exemplo 55.666.777/0001-88)
+
+----------------------------------------------------------------
+CHAMADA 3 - Fornecedores associados a um produto
+----------------------------------------------------------------
+Método: GET
+URL:    [URL DO REPLIT]/produtos/1/fornecedores
+Resposta esperada: 200 com a lista de fornecedores associados ao produto 1.
+
+Demais rotas (CRUD completo e associação) estão no README do repositório e
+na coleção backend/insomnia.json, que pode ser importada no Insomnia.

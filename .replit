@@ -1,0 +1,15 @@
+# Configuração do Replit: roda a API (backend/) na porta 3001, exposta na porta 80.
+modules = ["nodejs-20"]
+run = ["sh", "-c", "cd backend && npm install && npm run seed && npm start"]
+
+[nix]
+channel = "stable-24_05"
+
+[[ports]]
+localPort = 3001
+externalPort = 80
+
+[deployment]
+build = ["sh", "-c", "cd backend && npm install"]
+run = ["sh", "-c", "cd backend && npm run seed && npm start"]
+deploymentTarget = "cloudrun"

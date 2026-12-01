@@ -56,6 +56,13 @@ A URL da API fica em `frontend/src/api.js` (`http://localhost:3001`).
 > `npm create vite@latest frontend -- --template react`, uma das alternativas indicadas na própria
 > documentação do React. A estrutura do código (componentes em `src/`, `npm run build`) é a mesma.
 
+### Publicação no Replit
+
+O arquivo `.replit` na raiz configura o Replit para rodar a API da pasta `backend/`: instala as
+dependências, cria dados de exemplo (`npm run seed`, só quando o banco está vazio) e sobe o
+servidor na porta 3001, exposta na porta 80. As 3 chamadas de teste entregues estão em
+`chamadas-insomnia.txt`.
+
 ## Rotas da API
 
 Base: `http://localhost:3001` · todas recebem e devolvem JSON.
